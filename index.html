@@ -1697,13 +1697,13 @@
       { title: "Solstice Pool", price: "$350", material: "Sterling silver and citrine", status: "available", group: "silver", img: "./images/real/jewel_solstice_pool.jpg", formName: "Solstice Pool" },
       { title: "Volcanic Tide Pool", price: "$450", material: "Sterling silver, opal, crystal and concrete", status: "available", group: "mixed", img: "./images/real/jewel_volcanic_tide_pool.jpg", formName: "Volcanic Tide Pool" },
       { title: "Coral Lace", price: "$350", material: "Sterling silver and blue lace agate", status: "available", group: "silver", img: "./images/real/jewel_coral_lace.jpg", formName: "Coral Lace" },
-      { title: "Warm Nights", price: "$125", material: "Brass, cork and resin", status: "available", group: "mixed", img: "./images/real/jewel_warm_nights.jpg", formName: "Warm Nights" },
+      { title: "Warm Nights", price: "$125", material: "Brass, cork and resin", status: "available", group: "mixed", img: "./images/real/jewel_warm_nights.jpg", formName: "Warm Nights", buyUrl: "https://square.link/u/j52XSQXg" },
       { title: "Tidal Scales", price: "$175", material: "Sterling silver", status: "available", group: "silver", img: "./images/real/jewel_tidal_scales.jpg", formName: "Tidal Scales" },
       { title: "Rockpool Basin", price: "$175", material: "Sterling silver and shibuichi", status: "available", group: "mixed", img: "./images/real/jewel_rockpool_basin.jpg", formName: "Rockpool Basin" },
       { title: "Aqua Glide", price: "$350", material: "Sterling silver", status: "available", group: "silver", img: "./images/real/jewel_aqua_glide.jpg", formName: "Aqua Glide" },
-      { title: "In the Pink Bracelet", price: "$60", material: "Aluminium hand woven", status: "available", group: "mixed", img: "./images/real/jewel_in_the_pink.jpg", formName: "In the Pink" },
-      { title: "Classic Weave", price: "$125", material: "Hand woven stainless steel", status: "available", group: "mixed", img: "./images/real/jewel_classic_weave.jpg", formName: "Classic Weave" },
-      { title: "Gone Dotty", price: "$75", material: "Sterling silver", status: "available", group: "silver", img: "./images/real/jewel_gone_dotty.jpg", formName: "Gone Dotty" },
+      { title: "In the Pink Bracelet", price: "$60", material: "Aluminium hand woven", status: "available", group: "mixed", img: "./images/real/jewel_in_the_pink.jpg", formName: "In the Pink", buyUrl: "https://square.link/u/OWv9TM3D" },
+      { title: "Classic Weave", price: "$125", material: "Hand woven stainless steel", status: "available", group: "mixed", img: "./images/real/jewel_classic_weave.jpg", formName: "Classic Weave", buyUrl: "https://square.link/u/bBcs4mgA" },
+      { title: "Gone Dotty", price: "$75", material: "Sterling silver", status: "available", group: "silver", img: "./images/real/jewel_gone_dotty.jpg", formName: "Gone Dotty", buyUrl: "https://square.link/u/zo04hAAC" },
       { title: "Foxy Loxy", price: "$75", material: "Brass", status: "sold", group: "mixed", img: "./images/real/jewel_foxy_loxy.jpg", formName: "Foxy Loxy" },
       { title: "Parenchyma", price: "$135", material: "Sterling silver oxidised", status: "sold", group: "silver", img: "./images/real/jewel_parenchyma.jpg", formName: "Parenchyma" }
     ];
@@ -1777,7 +1777,9 @@
             <div class="work-foot">
               <span class="work-price ${j.status === "sold" ? "muted" : ""}">${j.price}</span>
               ${j.status === "available"
-                ? `<a class="enquire-link" href="${formUrl(j.formName)}" target="_blank" rel="noopener noreferrer">Enquire</a>`
+                ? (j.buyUrl
+                  ? `<a class="enquire-link" href="${j.buyUrl}" target="_blank" rel="noopener noreferrer">Buy now</a>`
+                  : `<a class="enquire-link" href="${formUrl(j.formName)}" target="_blank" rel="noopener noreferrer">Enquire</a>`)
                 : `<span style="font-size:12px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;">Sold</span>`}
             </div>
           </div>
@@ -1884,8 +1886,8 @@
 
       if (item.status === "available") {
         modalCta.style.display = "inline-flex";
-        modalCta.href = formUrl(type === "art" ? item.title : item.formName);
-        modalCta.textContent = "Enquire About This Piece";
+        modalCta.href = item.buyUrl || formUrl(type === "art" ? item.title : item.formName);
+        modalCta.textContent = item.buyUrl ? "Buy Now — $15 Postage (Australia)" : "Enquire About This Piece";
       } else {
         modalCta.style.display = "none";
       }
