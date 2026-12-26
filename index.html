@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gioialleria — Gioia Small Fine Art &amp; Jewellery</title>
-  <meta name="description" content="Original canvas paintings and handcrafted artisan jewellery inspired by Australian coastal waters and native flora. Created in regional Queensland by Gioia Small." />
+  <title>Gioialleria — Gioia Small Fine Art &amp; Jewellery, Hervey Bay</title>
+  <meta name="description" content="Original abstract paintings and handcrafted jewellery by Gioia Small of Gioialleria, Hervey Bay, Queensland. Coastal and native botanical works inspired by the Great Sandy Strait and Fraser Coast." />
+  <link rel="canonical" href="https://www.gioialleria.com/" />
   <style>
     /* =========================
        Design System Tokens
@@ -1148,6 +1149,33 @@
       object-fit: cover;
     }
 
+    .modal-view-toggle {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .modal-view-toggle.visible {
+      display: flex;
+    }
+
+    .modal-view-toggle button {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink-soft);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .modal-view-toggle button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
     .modal-body {
       padding: 34px 32px;
       display: flex;
@@ -1483,6 +1511,7 @@
         <div class="filter-bar" id="jewelFilters" role="group" aria-label="Filter jewellery">
           <button type="button" class="filter-pill active" data-filter="all">All (12)</button>
           <button type="button" class="filter-pill" data-filter="available">Available (10)</button>
+          <button type="button" class="filter-pill" data-filter="buy">Buy online (4)</button>
           <button type="button" class="filter-pill" data-filter="silver">Sterling Silver</button>
           <button type="button" class="filter-pill" data-filter="mixed">Mixed Metals</button>
           <button type="button" class="filter-pill" data-filter="sold">Sold (2)</button>
@@ -1626,7 +1655,7 @@
             <span class="footer-logo"><img src="./images/real/logo.jpg" alt="Gioialleria logo" /></span>
             <div class="footer-brand">Gioialleria</div>
           </div>
-          <p class="footer-sub">Fine Art &amp; Handcrafted Jewellery by Gioia Small. Made by hand in regional Queensland, Australia.</p>
+          <p class="footer-sub">Fine Art &amp; Handcrafted Jewellery by Gioia Small. Made by hand in Hervey Bay, Queensland, Australia.</p>
         </div>
         <div class="footer-links">
           <a href="#fine-art">Fine Art</a>
@@ -1657,6 +1686,10 @@
         <span class="modal-kicker" id="modalKicker"></span>
         <h3 id="modalTitle"></h3>
         <div class="modal-price" id="modalPrice"></div>
+        <div class="modal-view-toggle" id="modalViewToggle" role="group" aria-label="Painting photo view">
+          <button type="button" id="modalViewFull" class="active">Full painting</button>
+          <button type="button" id="modalViewDetail">Detail</button>
+        </div>
         <ul class="modal-details" id="modalDetails"></ul>
         <a id="modalCta" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">Enquire About This Piece</a>
         <p class="modal-note" id="modalNote"></p>
@@ -1671,11 +1704,11 @@
       : FORM_BASE;
 
     const paintings = [
-      { title: "Transient Lace", price: "$1,450", size: "100 cm × 100 cm", medium: "Acrylic on canvas", status: "available", group: "coastal", img: "./images/real/art_transient_lace.jpg", note: "" },
+      { title: "Transient Lace", price: "$1,450", size: "100 cm × 100 cm", medium: "Acrylic on canvas", status: "available", group: "coastal", img: "./images/real/art_transient_lace.jpg", detailImg: "./images/real/art_transient_lace_detail.jpg", note: "" },
       { title: "Kintsugi Currents", price: "$1,450", size: "100 cm × 100 cm", medium: "Acrylic on canvas", status: "available", group: "coastal", img: "./images/real/art_kintsugi_currents.jpg", note: "" },
       { title: "Silent Strata", price: "$1,450", size: "100 cm × 100 cm", medium: "Acrylic on canvas", status: "available", group: "earth", img: "./images/real/art_silent_strata.jpg", note: "Featured in Showcasing Our Environment at Gatakers Artspace (9 Jan – 20 Feb 2027)." },
       { title: "Blue Lagoon", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "available", group: "coastal", img: "./images/real/art_blue_lagoon.jpg", note: "" },
-      { title: "The Sea's Long Kiss", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "available", group: "coastal", img: "./images/real/art_the_seas_long_kiss.jpg", note: "" },
+      { title: "The Sea's Long Kiss", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "available", group: "coastal", img: "./images/real/art_the_seas_long_kiss.jpg", detailImg: "./images/real/art_the_seas_long_kiss_detail.jpg", note: "" },
       { title: "Coastal Rust Triptych", price: "$650", size: "50 cm × 40 cm panels", medium: "Acrylic on canvas", status: "available", group: "earth", img: "./images/real/art_coastal_rust.jpg", note: "" },
       { title: "Sunlit Canopy Spark", price: "$1,650", size: "Dimensions on enquiry", medium: "Acrylic on canvas", status: "available", group: "earth", img: "./images/real/art_sunlit_canopy.jpg", note: "" },
       { title: "Earth Tapestry", price: "$850", size: "70 cm × 50 cm", medium: "Acrylic on canvas", status: "available", group: "earth", img: "./images/real/art_earth_tapestry.jpg", note: "" },
@@ -1686,9 +1719,9 @@
       { title: "Strait Reflections", price: "$1,350", size: "Dimensions on enquiry", medium: "Mixed media on canvas", status: "available", group: "coastal", img: "./images/real/art_strait_reflections.jpg", note: "" },
       { title: "Deep Blue Sanctuary", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "sold", group: "coastal", img: "./images/real/art_deep_blue_sanctuary.jpg", note: "This work has found a private home." },
       { title: "Golden Line of Continuity I and II", price: "$2,700", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "sold", group: "earth", img: "./images/real/art_golden_line.jpg", note: "Diptych — now in a private collection." },
-      { title: "Ebb and Mineral", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "available", group: "earth", img: "./images/real/art_ebb_and_mineral.jpg", note: "" },
+      { title: "Ebb and Mineral", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "available", group: "earth", img: "./images/real/art_ebb_and_mineral.jpg", detailImg: "./images/real/art_ebb_and_mineral_detail.jpg", note: "" },
       { title: "Sounds of Stillness", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "available", group: "coastal", img: "./images/real/art_sounds_of_stillness.jpg", note: "" },
-      { title: "Mangrove Whisper", price: "$1,350", size: "90 cm × 90 cm", medium: "Medium on enquiry", status: "available", group: "earth", img: "./images/real/art_mangrove_whisper.jpg", note: "" },
+      { title: "Mangrove Whisper", price: "$1,350", size: "90 cm × 90 cm", medium: "Medium on enquiry", status: "available", group: "earth", img: "./images/real/art_mangrove_whisper.jpg", detailImg: "./images/real/art_mangrove_whisper_detail.jpg", note: "" },
       { title: "Botanical Tapestry", price: "$750", size: "Dimensions on enquiry", medium: "Acrylic on canvas", status: "sold", group: "earth", img: "./images/real/art_botanical_tapestry.jpg", note: "This work has found a private home." },
       { title: "Coastal Bloom", price: "$1,350", size: "90 cm × 90 cm", medium: "Acrylic on canvas", status: "donated", group: "earth", img: "./images/real/art_coastal_bloom.jpg", note: "Kindly donated by the artist." }
     ];
@@ -1761,6 +1794,7 @@
       const filtered = jewellery.filter(j => {
         if (jewelFilter === "all") return true;
         if (jewelFilter === "available") return j.status === "available";
+        if (jewelFilter === "buy") return Boolean(j.buyUrl) && j.status === "available";
         if (jewelFilter === "sold") return j.status === "sold";
         return j.group === jewelFilter;
       });
@@ -1855,6 +1889,23 @@
     const modalDetails = document.getElementById("modalDetails");
     const modalCta = document.getElementById("modalCta");
     const modalNote = document.getElementById("modalNote");
+    const modalViewToggle = document.getElementById("modalViewToggle");
+    const modalViewFull = document.getElementById("modalViewFull");
+    const modalViewDetail = document.getElementById("modalViewDetail");
+    let modalItem = null;
+
+    function setModalView(detail) {
+      if (!modalItem) return;
+      modalImg.src = detail && modalItem.detailImg ? modalItem.detailImg : modalItem.img;
+      modalImg.alt = detail && modalItem.detailImg
+        ? `Detail of ${modalItem.title} by Gioia Small`
+        : `${modalItem.title} by Gioia Small`;
+      modalViewFull.classList.toggle("active", !detail);
+      modalViewDetail.classList.toggle("active", Boolean(detail));
+    }
+
+    modalViewFull.addEventListener("click", () => setModalView(false));
+    modalViewDetail.addEventListener("click", () => setModalView(true));
 
     function openModal(type, title) {
       const item = type === "art"
@@ -1862,8 +1913,9 @@
         : jewellery.find(j => j.title === title);
       if (!item) return;
 
-      modalImg.src = item.img;
-      modalImg.alt = `${item.title} by Gioia Small`;
+      modalItem = item;
+      modalViewToggle.classList.toggle("visible", Boolean(item.detailImg));
+      setModalView(false);
       modalKicker.textContent = type === "art" ? "Fine Art Original" : "Handcrafted Jewellery";
       modalTitle.textContent = item.title;
       modalPrice.textContent = item.status === "available"
